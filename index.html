@@ -1,287 +1,329 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>APEX RED // OFFENSIVE RESEARCH</title>
     <!-- Tailwind CSS -->
     <script src="https://cdn.tailwindcss.com"></script>
     <script>
-        tailwind.config = {
-            theme: {
-                extend: {
-                    colors: {
-                        slate: { 850: '#151e2e', 950: '#0a0f1a' },
-                        rose: { 950: '#4c0519' }
-                    }
-                }
-            }
-        }
+      tailwind.config = {
+        theme: {
+          extend: {
+            colors: {
+              slate: { 850: "#151e2e", 950: "#0a0f1a" },
+              rose: { 950: "#4c0519" },
+            },
+          },
+        },
+      };
     </script>
     <!-- Firebase Analytics & Remote Config Integration -->
     <script type="module" src="scripts/firebase.js"></script>
     <link rel="stylesheet" href="css/style.css" />
-</head>
-<body class="bg-slate-950 text-slate-100 font-sans h-screen flex flex-col overflow-hidden selection:bg-rose-500 selection:text-white">
+  </head>
+  <body class="bg-slate-950 text-slate-100 font-sans h-screen flex flex-col overflow-hidden selection:bg-rose-500 selection:text-white">
+    
+    <!-- ONBOARDING ASSISTANT MODAL (UPDATED FOR NOOBS) -->
+    <div id="onboarding-modal" class="fixed inset-0 z-[100] flex items-center justify-center bg-slate-950/90 backdrop-blur-md transition-opacity duration-300">
+      <div class="bg-slate-900 border border-rose-600/50 shadow-2xl shadow-rose-900/30 rounded-xl p-6 md:p-8 max-w-2xl w-full mx-4 animate-fade-in-up">
+        <div class="flex items-center gap-3 mb-4 border-b border-slate-800 pb-4">
+          <svg class="w-8 h-8 text-rose-500 animate-pulse" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
+          <h2 class="text-xl font-bold font-mono text-slate-100">ASSISTANT CELRIGELLA // WELCOME, SEEKER.</h2>
+        </div>
+        <p class="text-sm text-slate-300 mb-6 leading-relaxed">
+          I know looking at an offensive security dashboard for the first time is overwhelming. Do not panic. I am Celrigella, your AI mentor. 
+          <br><br>
+          <span class="text-amber-400 font-semibold">To protect your focus, I have locked the advanced modules.</span> You only have ONE job right now:
+        </p>
+        
+        <div class="space-y-4 mb-8">
+          <div class="flex gap-3 items-start bg-slate-950/50 p-3 rounded border border-slate-800">
+            <span class="w-6 h-6 rounded bg-rose-950 text-rose-400 font-mono font-bold flex items-center justify-center shrink-0">1</span>
+            <div>
+              <h4 class="text-sm font-bold text-slate-200">Survive the Terminal Lab</h4>
+              <p class="text-xs text-slate-400">Type <code>ls</code> to see files. Use <code>cat notes.txt</code> to read the user notebook. Doing this will <strong>unlock the AI Exploit Coach</strong> so you can ask me for help!</p>
+            </div>
+          </div>
+          <div class="flex gap-3 items-start bg-slate-950/50 p-3 rounded border border-slate-800 opacity-50">
+            <span class="w-6 h-6 rounded bg-slate-800 text-slate-500 font-mono font-bold flex items-center justify-center shrink-0"><svg class="w-3 h-3" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z"></path></svg></span>
+            <div>
+              <h4 class="text-sm font-bold text-slate-200">Gain Root to Unlock Everything Else</h4>
+              <p class="text-xs text-slate-400">Once you figure out how to hijack the <code>vulnerable_backup</code> file and get root access, the Attack Architect and Roadmap modules will unlock.</p>
+            </div>
+          </div>
+        </div>
+        <button onclick="closeOnboarding()" class="w-full py-3 bg-rose-600 hover:bg-rose-500 text-slate-950 font-bold font-mono rounded transition-colors text-sm">
+          [ UNDERSTOOD. INITIATE TERMINAL LAB ]
+        </button>
+      </div>
+    </div>
 
     <!-- Dynamic Favicon Injector -->
     <script>
-        (function setFavicon() {
-            const canvas = document.createElement('canvas');
-            canvas.width = 32; canvas.height = 32;
-            const ctx = canvas.getContext('2d');
-            ctx.font = '26px sans-serif';
-            ctx.fillText('🦕', 2, 26); // Long-neck dinosaur favicon
-            const link = document.createElement('link');
-            link.rel = 'icon';
-            link.href = canvas.toDataURL();
-            document.head.appendChild(link);
-        })();
+      (function setFavicon() {
+        const canvas = document.createElement("canvas");
+        canvas.width = 32;
+        canvas.height = 32;
+        const ctx = canvas.getContext("2d");
+        ctx.font = "26px sans-serif";
+        ctx.fillText("🦕", 2, 26);
+        const link = document.createElement("link");
+        link.rel = "icon";
+        link.href = canvas.toDataURL();
+        document.head.appendChild(link);
+      })();
     </script>
 
     <!-- Header Banner -->
     <header class="border-b border-rose-950/40 bg-slate-950/80 backdrop-blur sticky top-0 z-50 px-4 py-3 flex flex-wrap items-center justify-between gap-4">
-        <div class="flex items-center gap-3">
-            <div class="relative">
-                <div class="w-10 h-10 rounded bg-gradient-to-tr from-rose-600 to-amber-500 flex items-center justify-center shadow-lg shadow-rose-900/20">
-                    <!-- Custom SVG Long-neck Dinosaur (Sauropod) -->
-                    <svg class="w-6 h-6 text-slate-950 animate-pulse" viewBox="0 0 24 24" fill="currentColor" xmlns="http://www.w3.org/2000/svg">
-                        <path d="M19.5 3C19.5 3 20 2 21.5 2C22.5 2 23 2.5 23 3.5C23 5 22 6.5 22 6.5L20 8C20 8 19.5 10 19 12C18.5 14 17 14 17 14C17 14 16.5 18 17 21C17.5 24 14.5 24 14 21C13.5 18 14 14 14 14C14 14 11 14 8 14C5 14 5 18 5 21C5 24 2 24 2.5 21C3 18 3 14 3 14C3 12 5 9 8 9C11 9 13.5 9 13.5 9C13.5 9 14.5 6 15 5C15.5 4 16 3 19.5 3Z" />
-                    </svg>
-                </div>
-                <div class="absolute -bottom-1 -right-1 w-3.5 h-3.5 bg-emerald-500 border-2 border-slate-950 rounded-full"></div>
-            </div>
-            <div>
-                <h1 class="text-lg font-bold tracking-wider text-transparent bg-clip-text bg-gradient-to-r from-rose-400 via-red-200 to-amber-300 font-mono">
-                    APEX RED // OFFENSIVE RESEARCH LAB
-                </h1>
-                <p class="text-xs text-slate-400 font-mono flex items-center gap-1">
-                    <span class="inline-block w-2 h-2 rounded-full bg-emerald-400 animate-ping"></span>
-                    ACTIVE SESSION: RED_TEAM_CELRIGELLA
-                </p>
-            </div>
+      <div class="flex items-center gap-3">
+        <div class="relative">
+          <div class="w-10 h-10 rounded bg-gradient-to-tr from-rose-600 to-amber-500 flex items-center justify-center shadow-lg shadow-rose-900/20">
+            <svg class="w-6 h-6 text-slate-950 animate-pulse" viewBox="0 0 24 24" fill="currentColor" xmlns="http://www.w3.org/2000/svg">
+              <path d="M 16,3 C 18,3 19,4 19,5.5 C 19,7 17.5,8 16.5,9 C 15.5,10 15,11.5 15,13 L 15,20.5 C 15,21.3 14.3,22 13.5,22 C 12.7,22 12,21.3 12,20.5 L 12,16 L 9,16 L 9,20.5 C 9,21.3 8.3,22 7.5,22 C 6.7,22 6,21.3 6,20.5 L 6,14 C 4.5,14 2.5,15 1.5,16.5 C 1,17 0.5,16.5 1,15.5 C 2,13 4,11 7.5,10.5 C 10,10 12,9.5 13,8 C 14,6.5 14.5,4 16,3 Z" />
+            </svg>
+          </div>
+          <div class="absolute -bottom-1 -right-1 w-3.5 h-3.5 bg-emerald-500 border-2 border-slate-950 rounded-full"></div>
         </div>
+        <div>
+          <h1 class="text-lg font-bold tracking-wider text-transparent bg-clip-text bg-gradient-to-r from-rose-400 via-red-200 to-amber-300 font-mono">
+            APEX RED // OFFENSIVE RESEARCH LAB
+          </h1>
+          <p class="text-xs text-slate-400 font-mono flex items-center gap-1">
+            <span class="inline-block w-2 h-2 rounded-full bg-emerald-400 animate-ping"></span>
+            ACTIVE SESSION: RED_TEAM_SEEKER
+          </p>
+        </div>
+      </div>
 
-        <!-- Global Stats -->
-        <div class="flex items-center gap-6 text-xs font-mono">
-            <div class="hidden md:flex flex-col items-end border-r border-slate-800 pr-4">
-                <span class="text-slate-500">SYSTEM THREAT LVL</span>
-                <span class="text-rose-400 font-bold">HIGH (LEVEL 4)</span>
-            </div>
-            <div class="flex flex-col items-end">
-                <span class="text-slate-500">RECON LAB STATE</span>
-                <span class="text-emerald-400 font-bold">OPERATIONAL</span>
-            </div>
+      <div class="flex items-center gap-6 text-xs font-mono">
+        <div class="hidden md:flex flex-col items-end border-r border-slate-800 pr-4">
+          <span class="text-slate-500">SYSTEM THREAT LVL</span>
+          <span class="text-rose-400 font-bold">HIGH (LEVEL 4)</span>
         </div>
+        <div class="flex flex-col items-end">
+          <span class="text-slate-500">RECON LAB STATE</span>
+          <span class="text-emerald-400 font-bold">OPERATIONAL</span>
+        </div>
+      </div>
     </header>
 
     <!-- Main Content Area -->
     <div class="flex-1 flex flex-col lg:flex-row overflow-hidden">
-        <!-- Navigation Sidebar -->
-        <nav class="lg:w-64 bg-slate-950/60 border-b lg:border-b-0 lg:border-r border-slate-900 p-4 flex flex-row lg:flex-col gap-2 overflow-x-auto lg:overflow-x-visible shrink-0 scrollbar-none">
-            
-            <button onclick="switchTab('terminal')" id="nav-terminal" class="nav-btn flex items-center gap-3 px-4 py-3 rounded-lg font-mono text-sm transition-all w-full shrink-0 lg:shrink bg-rose-950/40 border border-rose-800/60 text-rose-300 shadow-md">
-                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 9l3 3-3 3m5 0h3M5 20h14a2 2 0 002-2V6a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"></path></svg>
-                <span>Terminal Lab</span>
-            </button>
+      <!-- Navigation Sidebar -->
+      <nav class="lg:w-64 bg-slate-950/60 border-b lg:border-b-0 lg:border-r border-slate-900 p-4 flex flex-row lg:flex-col gap-2 overflow-x-auto lg:overflow-x-visible shrink-0 scrollbar-none">
+        
+        <button onclick="switchTab('terminal')" id="nav-terminal" class="nav-btn flex items-center gap-3 px-4 py-3 rounded-lg font-mono text-sm transition-all w-full shrink-0 lg:shrink bg-rose-950/40 border border-rose-800/60 text-rose-300 shadow-md">
+          <svg class="w-5 h-5 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 9l3 3-3 3m5 0h3M5 20h14a2 2 0 002-2V6a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"></path></svg>
+          <span>Terminal Lab</span>
+        </button>
 
-            <button onclick="switchTab('chain')" id="nav-chain" class="nav-btn flex items-center gap-3 px-4 py-3 rounded-lg font-mono text-sm transition-all w-full shrink-0 lg:shrink hover:bg-slate-900/60 text-slate-400 hover:text-slate-200 border border-transparent">
-                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"></path></svg>
-                <span>Attack Architect</span>
-            </button>
+        <!-- LOCKED MODULES -->
+        <button onclick="switchTab('coach')" id="nav-coach" class="nav-btn flex items-center justify-between px-4 py-3 rounded-lg font-mono text-sm transition-all w-full shrink-0 lg:shrink text-slate-500 border border-transparent opacity-50 cursor-not-allowed pointer-events-none bg-slate-900/20">
+          <div class="flex items-center gap-3">
+            <svg class="w-5 h-5 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9.75 17L9 20l-1 1h8l-1-1-.75-3M3 13h18M5 17h14a2 2 0 002-2V5a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"></path></svg>
+            <span>AI Exploit Coach</span>
+          </div>
+          <svg class="w-4 h-4 text-slate-600 tab-lock-icon shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z"></path></svg>
+        </button>
 
-            <button onclick="switchTab('coach')" id="nav-coach" class="nav-btn flex items-center gap-3 px-4 py-3 rounded-lg font-mono text-sm transition-all w-full shrink-0 lg:shrink hover:bg-slate-900/60 text-slate-400 hover:text-slate-200 border border-transparent">
-                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9.75 17L9 20l-1 1h8l-1-1-.75-3M3 13h18M5 17h14a2 2 0 002-2V5a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"></path></svg>
-                <span>AI Exploit Coach</span>
-            </button>
+        <button onclick="switchTab('chain')" id="nav-chain" class="nav-btn flex items-center justify-between px-4 py-3 rounded-lg font-mono text-sm transition-all w-full shrink-0 lg:shrink text-slate-500 border border-transparent opacity-50 cursor-not-allowed pointer-events-none bg-slate-900/20">
+          <div class="flex items-center gap-3">
+            <svg class="w-5 h-5 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"></path></svg>
+            <span>Attack Architect</span>
+          </div>
+          <svg class="w-4 h-4 text-slate-600 tab-lock-icon shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z"></path></svg>
+        </button>
 
-            <button onclick="switchTab('roadmap')" id="nav-roadmap" class="nav-btn flex items-center gap-3 px-4 py-3 rounded-lg font-mono text-sm transition-all w-full shrink-0 lg:shrink hover:bg-slate-900/60 text-slate-400 hover:text-slate-200 border border-transparent">
-                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 20l-5.447-2.724A1 1 0 013 16.382V5.618a1 1 0 011.447-.894L9 7m0 13l6-3m-6 3V7m6 10l4.553 2.276A1 1 0 0021 18.382V7.618a1 1 0 00-.553-.894L15 4m0 13V4m0 0L9 7"></path></svg>
-                <span>Offensive Roadmap</span>
-            </button>
+        <button onclick="switchTab('roadmap')" id="nav-roadmap" class="nav-btn flex items-center justify-between px-4 py-3 rounded-lg font-mono text-sm transition-all w-full shrink-0 lg:shrink text-slate-500 border border-transparent opacity-50 cursor-not-allowed pointer-events-none bg-slate-900/20">
+          <div class="flex items-center gap-3">
+            <svg class="w-5 h-5 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 20l-5.447-2.724A1 1 0 013 16.382V5.618a1 1 0 011.447-.894L9 7m0 13l6-3m-6 3V7m6 10l4.553 2.276A1 1 0 0021 18.382V7.618a1 1 0 00-.553-.894L15 4m0 13V4m0 0L9 7"></path></svg>
+            <span>Offensive Roadmap</span>
+          </div>
+          <svg class="w-4 h-4 text-slate-600 tab-lock-icon shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z"></path></svg>
+        </button>
 
-            <!-- Quick Stats widget -->
-            <div class="hidden lg:block mt-auto bg-slate-900/40 rounded-xl p-4 border border-slate-900 flex-1">
-                <h3 class="text-xs font-mono text-slate-500 uppercase tracking-wider mb-2">Live System Logs</h3>
-                <div id="system-logs" class="space-y-1.5 h-full max-h-[200px] overflow-y-auto scrollbar-thin text-[10px] font-mono flex flex-col justify-end pb-2">
-                    <!-- Logs appended here via JS -->
-                </div>
+        <!-- Quick Stats widget -->
+        <div class="hidden lg:block mt-auto bg-slate-900/40 rounded-xl p-4 border border-slate-900 flex-1">
+          <h3 class="text-xs font-mono text-slate-500 uppercase tracking-wider mb-2">Live System Logs</h3>
+          <div id="system-logs" class="space-y-1.5 h-full max-h-[200px] overflow-y-auto scrollbar-thin text-[10px] font-mono flex flex-col justify-end pb-2">
+            <!-- Logs appended here via JS -->
+          </div>
+        </div>
+      </nav>
+
+      <!-- Tab Content Panels -->
+      <main class="flex-1 overflow-y-auto bg-slate-950 p-4 md:p-6 flex flex-col relative">
+        
+        <!-- TAB 1: TERMINAL LAB -->
+        <div id="tab-terminal" class="tab-content active flex-col gap-4 h-full">
+          <div class="bg-slate-900/50 border border-slate-900 rounded-xl p-4 flex flex-col lg:flex-row justify-between items-start lg:items-center gap-4 shrink-0">
+            <div>
+              <h2 class="text-md font-bold text-rose-400 font-mono flex items-center gap-2">
+                <svg class="w-5 h-5 text-rose-500 animate-pulse" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 9l3 3-3 3m5 0h3M5 20h14a2 2 0 002-2V6a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"></path></svg>
+                MODULE 01: COMMAND TERMINAL CHALLENGE
+              </h2>
+              <p class="text-xs text-slate-400 max-w-2xl mt-1">
+                Welcome, <strong>Seeker</strong>. Your only task right now is to explore this server. Type <code class="text-emerald-400">ls</code> and then use <code class="text-emerald-400">cat notes.txt</code> to read the first file.
+              </p>
             </div>
-        </nav>
+            <div class="flex flex-wrap gap-2 shrink-0" id="terminal-flags">
+              <!-- Flag status updated via JS -->
+            </div>
+          </div>
 
-        <!-- Tab Content Panels -->
-        <main class="flex-1 overflow-y-auto bg-slate-950 p-4 md:p-6 flex flex-col relative">
-            
-            <!-- TAB 1: TERMINAL LAB -->
-            <div id="tab-terminal" class="tab-content active flex-col gap-4 h-full">
-                <!-- Intro Card -->
-                <div class="bg-slate-900/50 border border-slate-900 rounded-xl p-4 flex flex-col lg:flex-row justify-between items-start lg:items-center gap-4 shrink-0">
-                    <div>
-                        <h2 class="text-md font-bold text-rose-400 font-mono flex items-center gap-2">
-                            <svg class="w-5 h-5 text-rose-500 animate-pulse" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 9l3 3-3 3m5 0h3M5 20h14a2 2 0 002-2V6a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"></path></svg>
-                            MODULE 01: COMMAND TERMINAL CHALLENGE
-                        </h2>
-                        <p class="text-xs text-slate-400 max-w-2xl mt-1">
-                            Welcome, <strong>Senior Dev celrigella</strong>. It's time to break things. We are attacking an Ubuntu server. Use your filesystem knowledge to find a vulnerability, execute a command injection, and escalate from a standard user to root.
-                        </p>
-                    </div>
-                    <div class="flex flex-wrap gap-2 shrink-0" id="terminal-flags">
-                        <!-- Flag status updated via JS -->
-                    </div>
-                </div>
-
-                <!-- Simulated Terminal UI -->
-                <div class="flex-1 flex flex-col rounded-xl border border-slate-800 bg-slate-950 shadow-2xl overflow-hidden min-h-[300px]">
-                    <div class="bg-slate-900/90 px-4 py-2 border-b border-slate-800 flex justify-between items-center text-xs font-mono text-slate-400 shrink-0">
-                        <div class="flex items-center gap-2">
-                            <span class="w-3 h-3 rounded-full bg-rose-500"></span>
-                            <span class="w-3 h-3 rounded-full bg-amber-500"></span>
-                            <span class="w-3 h-3 rounded-full bg-emerald-500"></span>
-                            <span class="ml-2 font-semibold">terminal - celrigella@target-staging:~</span>
-                        </div>
-                        <div class="flex items-center gap-4">
-                            <span>Shell: bash</span>
-                            <span>Target IP: 10.10.10.15</span>
-                        </div>
-                    </div>
-
-                    <div id="terminal-output" class="flex-1 p-4 overflow-y-auto font-mono text-sm space-y-3">
-                        <!-- Terminal history appended here -->
-                    </div>
-
-                    <form id="terminal-form" class="bg-slate-900/50 border-t border-slate-800 p-3 flex items-center gap-2 shrink-0">
-                        <span id="terminal-prompt" class="font-mono text-emerald-400 font-bold shrink-0">celrigella@apex-target:$</span>
-                        <input type="text" id="terminal-input" class="flex-1 bg-transparent border-none outline-none focus:ring-0 font-mono text-slate-100 text-sm placeholder-slate-600 w-full" placeholder="Type command here... (try: help, ls, cat notes.txt)" autocomplete="off">
-                        <button type="submit" class="px-3 py-1 bg-rose-950 hover:bg-rose-900 border border-rose-800 text-rose-300 rounded font-mono text-xs transition">EXECUTE</button>
-                    </form>
-                </div>
-
-                <!-- Senior Dev Explanation Panel -->
-                <div class="bg-slate-900/30 border border-slate-900 rounded-xl p-4 shrink-0">
-                    <h3 class="text-xs font-mono uppercase tracking-wider text-slate-400 mb-2 flex items-center gap-1.5">
-                        <svg class="w-4 h-4 text-amber-500" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
-                        Senior Dev Architecture Deep-Dive: SUID & Command Injection
-                    </h3>
-                    <p class="text-xs text-slate-400 leading-relaxed">
-                        In Linux, executing a program usually runs it with <em>your</em> user permissions (e.g., UID 1000). However, if the <strong>SUID (Set Owner User ID)</strong> bit is set by the admin (indicated by an 's' in `ls -l` like `-rwsr-xr-x`), the kernel temporarily elevates the process to run as the file's <strong>owner</strong> (often Root, UID 0). <br><br>
-                        If that binary is poorly written and utilizes unsafe system wrappers like C's <code class="text-amber-300 bg-slate-950 p-0.5 rounded">system("tar -cf " + userInput)</code>, it passes the raw string to <code class="text-emerald-400">/bin/sh -c</code>. As a developer, you know that strings concatenated without sanitation can be broken. By appending bash control operators like a semicolon (<code class="text-rose-300 bg-slate-950 px-1 font-bold">;</code>) or AND (<code class="text-rose-300 bg-slate-950 px-1 font-bold">&&</code>), we terminate the first command and force the CPU to evaluate our injected string (<code class="text-emerald-400">/bin/sh</code>) while still holding the elevated Root context!
-                    </p>
-                </div>
+          <!-- Simulated Terminal UI -->
+          <div class="flex-1 flex flex-col rounded-xl border border-slate-800 bg-slate-950 shadow-2xl overflow-hidden min-h-[300px]">
+            <div class="bg-slate-900/90 px-4 py-2 border-b border-slate-800 flex justify-between items-center text-xs font-mono text-slate-400 shrink-0">
+              <div class="flex items-center gap-2">
+                <span class="w-3 h-3 rounded-full bg-rose-500"></span>
+                <span class="w-3 h-3 rounded-full bg-amber-500"></span>
+                <span class="w-3 h-3 rounded-full bg-emerald-500"></span>
+                <span class="ml-2 font-semibold">terminal - seeker@target-staging:~</span>
+              </div>
+              <div class="flex items-center gap-4">
+                <span>Shell: bash</span>
+                <span>Target IP: 10.10.10.15</span>
+              </div>
             </div>
 
-            <!-- TAB 2: ATTACK ARCHITECT -->
-            <div id="tab-chain" class="tab-content flex-col gap-6 h-full">
-                <div class="bg-slate-900/50 border border-slate-900 rounded-xl p-4 shrink-0">
-                    <h2 class="text-md font-bold text-rose-400 font-mono flex items-center gap-2">
-                        <svg class="w-5 h-5 text-rose-500 animate-pulse" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 11H5m14 0a2 2 0 012 2v6a2 2 0 01-2 2H5a2 2 0 01-2-2v-6a2 2 0 012-2m14 0V9a2 2 0 00-2-2M5 11V9a2 2 0 002-2m0 0V5a2 2 0 012-2h6a2 2 0 012 2v2M7 7h10"></path></svg>
-                        MODULE 02: ATTACK CHAIN ARCHITECT
-                    </h2>
-                    <p class="text-xs text-slate-400 mt-1 max-w-2xl leading-relaxed">
-                        Offensive research involves architecting logical exploitation paths. Select your methodologies across the cyber kill chain, bypass modern defensive solutions, and laterally jump to control the Domain Controller.
-                    </p>
-                </div>
-
-                <div class="grid grid-cols-1 xl:grid-cols-3 gap-6 items-start flex-1 min-h-0 overflow-y-auto">
-                    <!-- Options Container -->
-                    <div class="xl:col-span-2 space-y-4" id="architect-options">
-                        <!-- Populated via JS -->
-                    </div>
-
-                    <!-- Simulator Console -->
-                    <div class="bg-slate-900/50 border border-slate-800 rounded-xl p-4 h-full flex flex-col min-h-[400px]">
-                        <h3 class="text-sm font-mono font-bold text-slate-300 border-b border-slate-800 pb-2">ATTACK PLAYBOOK ENGINE</h3>
-                        
-                        <div class="my-4 space-y-2 text-xs font-mono" id="chain-summary">
-                            <!-- Populated via JS -->
-                        </div>
-
-                        <div class="grid grid-cols-2 gap-3 mb-4">
-                            <button id="btn-run-sim" onclick="runSimulation()" class="px-4 py-2.5 bg-gradient-to-r from-rose-600 to-amber-600 hover:from-rose-500 hover:to-amber-500 text-slate-950 font-bold font-mono text-xs rounded-lg transition-all shadow-md flex items-center justify-center gap-1.5 disabled:opacity-50">
-                                RUN EXPLOIT
-                            </button>
-                            <button onclick="resetChain()" class="px-4 py-2.5 bg-slate-900 hover:bg-slate-800 border border-slate-800 text-slate-300 font-bold font-mono text-xs rounded-lg transition-all flex items-center justify-center gap-1.5">
-                                RESET PATH
-                            </button>
-                        </div>
-
-                        <div id="sim-output" class="flex-1 bg-slate-950 rounded-lg border border-slate-800 p-4 overflow-y-auto font-mono text-[11px] leading-relaxed space-y-2">
-                            <div class="text-slate-600 flex flex-col items-center justify-center h-full text-center p-4">
-                                <span>Configure all 4 phases of the attack vector, then press RUN EXPLOIT.</span>
-                            </div>
-                        </div>
-                    </div>
-                </div>
+            <div id="terminal-output" class="flex-1 p-4 overflow-y-auto font-mono text-sm space-y-3">
+              <!-- Terminal history appended here -->
             </div>
 
-            <!-- TAB 3: AI COACH -->
-            <div id="tab-coach" class="tab-content flex-col gap-6 h-full">
-                <div class="bg-slate-900/50 border border-slate-900 rounded-xl p-4 shrink-0">
-                    <h2 class="text-md font-bold text-rose-400 font-mono flex items-center gap-2">
-                        <svg class="w-5 h-5 text-rose-500" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"></path></svg>
-                        MODULE 03: AI EXPLOIT COACH
-                    </h2>
-                    <p class="text-xs text-slate-400 mt-1 max-w-2xl leading-relaxed">
-                        Stuck translating a high-level software engineering concept to an offensive methodology? Ask the integrated Cyber AI. Paste code, ask for Python exploit POCs, or query architecture bypasses.
-                    </p>
-                </div>
+            <form id="terminal-form" class="bg-slate-900/50 border-t border-slate-800 p-3 flex items-center gap-2 shrink-0">
+              <span id="terminal-prompt" class="font-mono text-emerald-400 font-bold shrink-0">seeker@target-staging:$</span>
+              <input type="text" id="terminal-input" class="flex-1 bg-transparent border-none outline-none focus:ring-0 font-mono text-slate-100 text-sm placeholder-slate-600 w-full" placeholder="Type command here... (try: ls)" autocomplete="off" />
+              <button type="submit" class="px-3 py-1 bg-rose-950 hover:bg-rose-900 border border-rose-800 text-rose-300 rounded font-mono text-xs transition">EXECUTE</button>
+            </form>
+          </div>
 
-                <div class="flex-1 flex flex-col rounded-xl border border-slate-800 bg-slate-950 overflow-hidden shadow-2xl min-h-[300px]">
-                    <div class="bg-slate-900/90 px-4 py-2 border-b border-slate-800 flex items-center justify-between shrink-0">
-                        <div class="flex items-center gap-2">
-                            <span class="w-2.5 h-2.5 rounded-full bg-rose-500 animate-ping"></span>
-                            <span class="font-mono text-xs font-bold text-slate-300">Offensive Research Mentor v2.5</span>
-                        </div>
-                        <span class="text-[10px] font-mono text-rose-400 font-semibold uppercase tracking-wider">GEMINI FLASH</span>
-                    </div>
+          <div class="bg-slate-900/30 border border-slate-900 rounded-xl p-4 shrink-0">
+            <h3 class="text-xs font-mono uppercase tracking-wider text-slate-400 mb-2 flex items-center gap-1.5">
+              <svg class="w-4 h-4 text-amber-500" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
+              Noob Hint: Command Injection Basics
+            </h3>
+            <p class="text-xs text-slate-400 leading-relaxed">
+              In Linux, you can run multiple commands at the same time by separating them with a semicolon (<code class="text-rose-300 bg-slate-950 px-1 font-bold">;</code>). If a program takes your input and runs it directly on the system without checking it, you can "inject" a brand new command! Try feeding <code class="text-amber-300 bg-slate-950 p-0.5 rounded">./vulnerable_backup</code> a filename that has a semicolon and the word <code class="text-emerald-400">/bin/sh</code> to spawn a shell.
+            </p>
+          </div>
+        </div>
 
-                    <div id="chat-output" class="flex-1 p-4 overflow-y-auto space-y-4 font-mono text-sm">
-                        <!-- Chat messages appended here -->
-                    </div>
+        <!-- TAB 2: ATTACK ARCHITECT -->
+        <div id="tab-chain" class="tab-content flex-col gap-6 h-full">
+          <div class="bg-slate-900/50 border border-slate-900 rounded-xl p-4 shrink-0">
+            <h2 class="text-md font-bold text-rose-400 font-mono flex items-center gap-2">
+              <svg class="w-5 h-5 text-rose-500 animate-pulse" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 11H5m14 0a2 2 0 012 2v6a2 2 0 01-2 2H5a2 2 0 01-2-2v-6a2 2 0 012-2m14 0V9a2 2 0 00-2-2M5 11V9a2 2 0 002-2m0 0V5a2 2 0 012-2h6a2 2 0 012 2v2M7 7h10"></path></svg>
+              MODULE 02: ATTACK CHAIN ARCHITECT
+            </h2>
+            <p class="text-xs text-slate-400 mt-1 max-w-2xl leading-relaxed">
+              Offensive research involves architecting logical exploitation paths. Select your methodologies across the cyber kill chain, bypass modern defensive solutions, and laterally jump to control the Domain Controller.
+            </p>
+          </div>
 
-                    <form id="chat-form" class="bg-slate-900/50 border-t border-slate-800 p-3 flex gap-2 shrink-0">
-                        <input type="text" id="chat-input" class="flex-1 bg-slate-950 border border-slate-800 rounded-lg px-4 py-2.5 text-xs text-slate-100 placeholder-slate-500 focus:outline-none focus:border-rose-800 font-mono" placeholder="E.g., celrigella asks: How does a Buffer Overflow override the EIP register?">
-                        <button type="submit" id="chat-submit" class="px-4 py-2 bg-rose-600 hover:bg-rose-500 text-slate-950 font-bold font-mono text-xs rounded-lg transition-all flex items-center gap-1 shrink-0">
-                            CONSULT
-                        </button>
-                    </form>
-                </div>
+          <div class="grid grid-cols-1 xl:grid-cols-3 gap-6 items-start flex-1 min-h-0 overflow-y-auto">
+            <div class="xl:col-span-2 space-y-4" id="architect-options">
+              <!-- Populated via JS -->
             </div>
 
-            <!-- TAB 4: ROADMAP -->
-            <div id="tab-roadmap" class="tab-content flex-col gap-6 h-full overflow-y-auto pr-2">
-                <div class="bg-slate-900/50 border border-slate-900 rounded-xl p-4 flex flex-col md:flex-row justify-between items-start md:items-center gap-4 shrink-0">
-                    <div>
-                        <h2 class="text-md font-bold text-rose-400 font-mono flex items-center gap-2">
-                            <svg class="w-5 h-5 text-rose-500 animate-pulse" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 20l-5.447-2.724A1 1 0 013 16.382V5.618a1 1 0 011.447-.894L9 7m0 13l6-3m-6 3V7m6 10l4.553 2.276A1 1 0 0021 18.382V7.618a1 1 0 00-.553-.894L15 4m0 13V4m0 0L9 7"></path></svg>
-                            MODULE 04: ROADMAP TRACKER
-                        </h2>
-                        <p class="text-xs text-slate-400 mt-1 max-w-xl">
-                            Track your transition from Senior Dev to Offensive Security Researcher. Active learning over passive watching.
-                        </p>
-                    </div>
-                    <div class="w-full md:w-64 bg-slate-950 p-4 rounded-xl border border-slate-900 shrink-0">
-                        <div class="flex justify-between items-center text-xs font-mono mb-1.5">
-                            <span class="text-slate-400">RESEARCH READINESS</span>
-                            <span id="roadmap-percent" class="text-rose-400 font-bold">0%</span>
-                        </div>
-                        <div class="w-full h-2.5 bg-slate-900 rounded-full overflow-hidden border border-slate-800">
-                            <div id="roadmap-bar" class="h-full bg-gradient-to-r from-rose-600 via-amber-500 to-emerald-400 transition-all duration-500" style="width: 0%"></div>
-                        </div>
-                        <div id="roadmap-count" class="text-[10px] text-slate-500 font-mono mt-1 text-right">
-                            0/0 Modules Controlled
-                        </div>
-                    </div>
-                </div>
+            <div class="bg-slate-900/50 border border-slate-800 rounded-xl p-4 h-full flex flex-col min-h-[400px]">
+              <h3 class="text-sm font-mono font-bold text-slate-300 border-b border-slate-800 pb-2">ATTACK PLAYBOOK ENGINE</h3>
+              
+              <div class="my-4 space-y-2 text-xs font-mono" id="chain-summary">
+                <!-- Populated via JS -->
+              </div>
 
-                <div id="roadmap-container" class="grid grid-cols-1 md:grid-cols-2 gap-6">
-                    <!-- Populated via JS -->
+              <div class="grid grid-cols-2 gap-3 mb-4">
+                <button id="btn-run-sim" onclick="runSimulation()" class="px-4 py-2.5 bg-gradient-to-r from-rose-600 to-amber-600 hover:from-rose-500 hover:to-amber-500 text-slate-950 font-bold font-mono text-xs rounded-lg transition-all shadow-md flex items-center justify-center gap-1.5 disabled:opacity-50">
+                  RUN EXPLOIT
+                </button>
+                <button onclick="resetChain()" class="px-4 py-2.5 bg-slate-900 hover:bg-slate-800 border border-slate-800 text-slate-300 font-bold font-mono text-xs rounded-lg transition-all flex items-center justify-center gap-1.5">
+                  RESET PATH
+                </button>
+              </div>
+
+              <div id="sim-output" class="flex-1 bg-slate-950 rounded-lg border border-slate-800 p-4 overflow-y-auto font-mono text-[11px] leading-relaxed space-y-2">
+                <div class="text-slate-600 flex flex-col items-center justify-center h-full text-center p-4">
+                  <span>Configure all 4 phases of the attack vector, then press RUN EXPLOIT.</span>
                 </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- TAB 3: AI COACH -->
+        <div id="tab-coach" class="tab-content flex-col gap-6 h-full">
+          <div class="bg-slate-900/50 border border-slate-900 rounded-xl p-4 shrink-0">
+            <h2 class="text-md font-bold text-rose-400 font-mono flex items-center gap-2">
+              <svg class="w-5 h-5 text-rose-500" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9.75 17L9 20l-1 1h8l-1-1-.75-3M3 13h18M5 17h14a2 2 0 002-2V5a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"></path></svg>
+              MODULE 03: AI EXPLOIT COACH
+            </h2>
+            <p class="text-xs text-slate-400 mt-1 max-w-2xl leading-relaxed">
+              I am Assistant Celrigella. If you don't know what to do next, just ask me. Paste code, ask for Python exploit POCs, or ask me to explain how a terminal command works.
+            </p>
+          </div>
+
+          <div class="flex-1 flex flex-col rounded-xl border border-slate-800 bg-slate-950 overflow-hidden shadow-2xl min-h-[300px]">
+            <div class="bg-slate-900/90 px-4 py-2 border-b border-slate-800 flex items-center justify-between shrink-0">
+              <div class="flex items-center gap-2">
+                <span class="w-2.5 h-2.5 rounded-full bg-rose-500 animate-ping"></span>
+                <span class="font-mono text-xs font-bold text-slate-300">Assistant Celrigella v2.5</span>
+              </div>
+              <span class="text-[10px] font-mono text-rose-400 font-semibold uppercase tracking-wider">GEMINI FLASH</span>
             </div>
 
-        </main>
+            <div id="chat-output" class="flex-1 p-4 overflow-y-auto space-y-4 font-mono text-sm">
+              <!-- Chat messages appended here -->
+            </div>
+
+            <form id="chat-form" class="bg-slate-900/50 border-t border-slate-800 p-3 flex gap-2 shrink-0">
+              <input type="text" id="chat-input" class="flex-1 bg-slate-950 border border-slate-800 rounded-lg px-4 py-2.5 text-xs text-slate-100 placeholder-slate-500 focus:outline-none focus:border-rose-800 font-mono" placeholder="E.g., Celrigella, how do I find files with root permissions?" />
+              <button type="submit" id="chat-submit" class="px-4 py-2 bg-rose-600 hover:bg-rose-500 text-slate-950 font-bold font-mono text-xs rounded-lg transition-all flex items-center gap-1 shrink-0">
+                ASK CELRIGELLA
+              </button>
+            </form>
+          </div>
+        </div>
+
+        <!-- TAB 4: ROADMAP -->
+        <div id="tab-roadmap" class="tab-content flex-col gap-6 h-full overflow-y-auto pr-2">
+          <div class="bg-slate-900/50 border border-slate-900 rounded-xl p-4 flex flex-col md:flex-row justify-between items-start md:items-center gap-4 shrink-0">
+            <div>
+              <h2 class="text-md font-bold text-rose-400 font-mono flex items-center gap-2">
+                <svg class="w-5 h-5 text-rose-500 animate-pulse" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 20l-5.447-2.724A1 1 0 013 16.382V5.618a1 1 0 011.447-.894L9 7m0 13l6-3m-6 3V7m6 10l4.553 2.276A1 1 0 0021 18.382V7.618a1 1 0 00-.553-.894L15 4m0 13V4m0 0L9 7"></path></svg>
+                MODULE 04: ROADMAP TRACKER
+              </h2>
+              <p class="text-xs text-slate-400 mt-1 max-w-xl">
+                Track your transition from normal Developer to Offensive Security Researcher. 
+              </p>
+            </div>
+            <div class="w-full md:w-64 bg-slate-950 p-4 rounded-xl border border-slate-900 shrink-0">
+              <div class="flex justify-between items-center text-xs font-mono mb-1.5">
+                <span class="text-slate-400">RESEARCH READINESS</span>
+                <span id="roadmap-percent" class="text-rose-400 font-bold">0%</span>
+              </div>
+              <div class="w-full h-2.5 bg-slate-900 rounded-full overflow-hidden border border-slate-800">
+                <div id="roadmap-bar" class="h-full bg-gradient-to-r from-rose-600 via-amber-500 to-emerald-400 transition-all duration-500" style="width: 0%"></div>
+              </div>
+              <div id="roadmap-count" class="text-[10px] text-slate-500 font-mono mt-1 text-right">
+                0/0 Modules Controlled
+              </div>
+            </div>
+          </div>
+
+          <div id="roadmap-container" class="grid grid-cols-1 md:grid-cols-2 gap-6">
+            <!-- Populated via JS -->
+          </div>
+        </div>
+      </main>
     </div>
+
+    <!-- DATA CONFIG SCRIPTS -->
+    <script src="scripts/chainOptions.js"></script>
+    <script src="scripts/roadmapTasks.js"></script>
 
     <!-- MAIN JAVASCRIPT LOGIC -->
     <script src="scripts/script.js"></script>
-</body>
+  </body>
 </html>
